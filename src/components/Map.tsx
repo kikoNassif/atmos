@@ -1,15 +1,18 @@
-import { MapContainer, Marker, Popup, TileLayer, useMap } from 'react-leaflet'
+import { MapContainer, Marker, TileLayer, useMap } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import type { Coords } from '../types'
+
+const API_KEY = import.meta.env.VITE_API_KEY
 
 // eslint-disable-next-line
 type Props = {
   coords: Coords
   onMapClick: (lat: number, lon: number) => void
+  mapType: string
 }
 
 // eslint-disable-next-line
-export default function Map({ coords, onMapClick }: Props) {
+export default function Map({ coords, onMapClick, mapType }: Props) {
   const {lat, lon} = coords
   return (
     <MapContainer 
@@ -17,13 +20,14 @@ export default function Map({ coords, onMapClick }: Props) {
       center={[lat, lon]} 
       zoom={5} 
       scrollWheelZoom={false} 
-      style={{width: '700px', height: '500px'}}
+      style={{width: '1000px', height: '500px'}}
     >
       <MapClick onMapClick={onMapClick} coords={coords}/>
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
+      <TileLayer url={`https://tile.openweathermap.org/map/${mapType}/{z}/{x}/{y}.png?appid=${API_KEY}`}/>
       <Marker position={[lat, lon]} />
     </MapContainer>
   )
