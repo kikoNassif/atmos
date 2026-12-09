@@ -8,15 +8,18 @@ import Pressure from '/src/assets/pressure.svg?react'
 import Sunrise from '/src/assets/sunrise.svg?react'
 import Sunset from '/src/assets/sunset.svg?react'
 import UpArrow from '/src/assets/uparrow.svg?react'
+import type { Coords } from '../../types'
 
 // eslint-disable-next-line
-type Props = {}
+type Props = {
+  coords: Coords
+}
 
 // eslint-disable-next-line
-export default function AdditionalInfo({}: Props) {
+export default function HourlyForecast({coords}: Props) {
   const { data } = useSuspenseQuery({
-    queryKey:["weather"],
-    queryFn: () => getWeather({lat: 25.27, lon: 55.29}),
+    queryKey:["weather", coords],
+    queryFn: () => getWeather({lat: coords.lat, lon: coords.lon}),
   })
   return (
     <Card 

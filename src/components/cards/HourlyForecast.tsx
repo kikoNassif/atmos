@@ -3,15 +3,18 @@ import Card from './Card'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { getWeather } from '../../api'
 import WeatherIcon from '../WeatherIcon'
+import type { Coords } from '../../types'
 
 // eslint-disable-next-line
-type Props = {}
+type Props = {
+  coords: Coords
+}
 
 // eslint-disable-next-line
-export default function HourlyForecast({}: Props) {
+export default function HourlyForecast({coords}: Props) {
   const { data } = useSuspenseQuery({
-    queryKey:["weather"],
-    queryFn: () => getWeather({lat: 25.27, lon: 55.29}),
+    queryKey:["weather", coords],
+    queryFn: () => getWeather({lat: coords.lat, lon: coords.lon}),
   })
   return (
     <Card 
