@@ -19,11 +19,10 @@ export default function Map({ coords, onMapClick, mapType }: Props) {
   const {lat, lon} = coords
   return (
     <MapContainer 
-      className="isolate"
+      className="isolate h-125 w-full"
       center={[lat, lon]} 
       zoom={5} 
       scrollWheelZoom={false} 
-      style={{width: '1000px', height: '500px'}}
     >
       <MapClick onMapClick={onMapClick} coords={coords}/>
       <MapTileLayer />

@@ -9,6 +9,7 @@ import LocationDropdown from "./components/dropdowns/LocationDropdown"
 import { useQuery } from "@tanstack/react-query"
 import { getGeocode } from "./api"
 import MapTypeDropdownDropdown from "./components/dropdowns/MapTypeDropdown"
+import MapLegend from "./components/MapLegend"
 
 function App() {
   const [coordinates, setcoords] = useState<Coords>({lat: 25.27, lon: 55.29})
@@ -41,7 +42,10 @@ function App() {
           <MapTypeDropdownDropdown mapType={mapType} setMapType={setMapType}/>
         </div>
       </div>
-      <Map coords={coords} onMapClick={onMapClick} mapType={mapType}/>
+      <div className="relative isolate">
+        <Map coords={coords} onMapClick={onMapClick} mapType={mapType}/>
+        <MapLegend mapType={mapType} />
+      </div>
       <CurrentWeather coords={coords}/>
       <HourlyForecast coords={coords}/>
       <DailyForecast coords={coords}/>
