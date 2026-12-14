@@ -1,4 +1,4 @@
-import React, { type Dispatch, type SetStateAction } from 'react'
+import { type Dispatch, type SetStateAction } from 'react'
 import {
   Select,
   SelectContent,
@@ -7,7 +7,6 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
-// eslint-disable-next-line
 type Props = {
   mapType: string
   setMapType: Dispatch<SetStateAction<string>>
@@ -21,11 +20,10 @@ const types = [
     "temp_new",
   ]
 
-// eslint-disable-next-line
 export default function MapTypeDropdownDropdown({mapType, setMapType}: Props) {
   return (
     <Select value={mapType}onValueChange={(value) => { if (value) setMapType(value)}}>
-      <SelectTrigger className="w-[180px]">
+      <SelectTrigger className="w-45">
         <SelectValue placeholder="Map Type" className="capitalize">
           {(value: string | null) => value?.split("_")[0]}
         </SelectValue>

@@ -1,20 +1,17 @@
-import React, { type Dispatch, type SetStateAction } from 'react'
+import { type Dispatch, type SetStateAction } from 'react'
 import {
   Select,
   SelectContent,
-  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
 
-// eslint-disable-next-line
 type Props = {
   location: string
   setLocation: Dispatch<SetStateAction<string>>
 }
 
-// eslint-disable-next-line
 export default function LocationDropdown({location, setLocation}: Props) {
   const locations = [
     "Bangkok",
@@ -37,7 +34,7 @@ export default function LocationDropdown({location, setLocation}: Props) {
         if (value) setLocation(value)
       }}
     >
-      <SelectTrigger className="w-[180px]">
+      <SelectTrigger className="w-45">
         <SelectValue placeholder="Location" />
       </SelectTrigger>
       <SelectContent>

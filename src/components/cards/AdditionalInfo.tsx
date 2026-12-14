@@ -37,7 +37,8 @@ export default function HourlyForecast({coords}: Props) {
           </span>
         </div>
       ))}
-    </Card>)
+    </Card>
+  )
 }
 
 function FormatComponent({ value, number }: {value: string; number: number }) {
