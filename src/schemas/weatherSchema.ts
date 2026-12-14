@@ -21,7 +21,7 @@ const currentWeatherSchema = z.object({
 
   uvi: z.number(),
   clouds: z.number(),
-  visibility: z.number(),
+  visibility: z.number().optional(),
 
   wind_speed: z.number(),
   wind_deg: z.number(),
@@ -42,7 +42,7 @@ const hourlyWeatherSchema = z.object({
 
   uvi: z.number(),
   clouds: z.number(),
-  visibility: z.number(),
+  visibility: z.number().optional(),
 
   wind_speed: z.number(),
   wind_deg: z.number(),
@@ -58,11 +58,11 @@ const dailyWeatherSchema = z.object({
   sunrise: z.number(),
   sunset: z.number(),
 
-  moonrise: z.number(),
-  moonset: z.number(),
+  moonrise: z.number().optional(),
+  moonset: z.number().optional(),
   moon_phase: z.number(),
 
-  summary: z.string(),
+  summary: z.string().optional(),
 
   temp: z.object({
     day: z.number(),

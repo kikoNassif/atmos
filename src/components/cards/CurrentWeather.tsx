@@ -1,16 +1,13 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
-import React from 'react'
 import { getWeather } from '../../api'
 import Card from './Card'
 import WeatherIcon from '../WeatherIcon'
 import type { Coords } from '../../types'
 
-// eslint-disable-next-line
 type Props = {
   coords: Coords
 }
 
-// eslint-disable-next-line
 export default function CurrentWeather({coords}: Props) {
   const { data } = useSuspenseQuery({
     queryKey:["weather", coords],
@@ -44,7 +41,7 @@ export default function CurrentWeather({coords}: Props) {
       <div className="flex justify-between w-full">
           <div className="flex flex-col items-center gap-2">
             <p className="text-gray-500">Feels Like</p>
-            <p>{data.current.feels_like}°C</p>
+            <p>{Math.round(data.current.feels_like)}°C</p>
           </div>
           <div className="flex flex-col items-center gap-2">
             <p className="text-gray-500">Humidity</p>
@@ -52,7 +49,7 @@ export default function CurrentWeather({coords}: Props) {
           </div>
           <div className="flex flex-col items-center gap-2">
             <p className="text-gray-500">Wind</p>
-            <p>{data.current.wind_speed} mph</p>
+            <p>{data.current.wind_speed * 3.6} km/h</p>
           </div>
       </div>
     </Card>)
