@@ -15,11 +15,13 @@ import DailySkeleton from "./components/skeletons/DailySkeleton"
 import HourlySkeleton from "./components/skeletons/HourlySkeleton"
 import AdditionalInfoSkeleton from "./components/skeletons/AdditionalInfoSkeleton"
 import SidePanel from "./components/SidePanel"
+import Hamburger from '/src/assets/hamburger.svg?react'
 
 function App() {
   const [coordinates, setcoords] = useState<Coords>({lat: 25.27, lon: 55.29})
   const [location, setLocation] = useState('Dubai')
   const [mapType, setMapType] = useState('clouds_new')
+  const [isSidePanelOpen, setIsSidePanelOpen] = useState(true)
 
   const { data: geocodeData } = useQuery({
     queryKey: ['geocode', location],
@@ -47,6 +49,9 @@ function App() {
             <h1 className="text-2xl font-semibold">Map Type: </h1>
             <MapTypeDropdownDropdown mapType={mapType} setMapType={setMapType}/>
           </div>
+          <button onClick={() => setIsSidePanelOpen(true)}>
+            <Hamburger className="size-8 invert ml-auto"/>
+          </button>
         </div>
         <div className="relative isolate">
           <Map coords={coords} onMapClick={onMapClick} mapType={mapType}/>
@@ -65,7 +70,7 @@ function App() {
           <AdditionalInfo coords={coords}/>
         </Suspense>
       </div>
-      <SidePanel coords={coords} />
+      <SidePanel coords={coords} isSidePanelOpen = {isSidePanelOpen} setIsSidePanelOpen = {setIsSidePanelOpen}/>
     </>
   )
 }
