@@ -10,12 +10,10 @@ import Sunset from '/src/assets/sunset.svg?react'
 import UpArrow from '/src/assets/uparrow.svg?react'
 import type { Coords } from '../../types'
 
-// eslint-disable-next-line
 type Props = {
   coords: Coords
 }
 
-// eslint-disable-next-line
 export default function HourlyForecast({coords}: Props) {
   const { data } = useSuspenseQuery({
     queryKey:["weather", coords],
@@ -24,7 +22,7 @@ export default function HourlyForecast({coords}: Props) {
   return (
     <Card 
       title="Additional Weather Info" 
-      childrenClassName="flex flex-col gap-8"
+      childrenClassName="grid grid-cols-1 md:grid-cols-2 gap-8"
     >
       {rows.map(({label, value, Icon}) => (
         <div className="flex justify-between" key={value}>

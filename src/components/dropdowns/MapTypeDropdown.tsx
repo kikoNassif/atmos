@@ -23,7 +23,7 @@ const types = [
 export default function MapTypeDropdownDropdown({mapType, setMapType}: Props) {
   return (
     <Select value={mapType}onValueChange={(value) => { if (value) setMapType(value)}}>
-      <SelectTrigger className="w-45">
+      <SelectTrigger className="w-full xs:w-45">
         <SelectValue placeholder="Map Type" className="capitalize">
           {(value: string | null) => value?.split("_")[0]}
         </SelectValue>

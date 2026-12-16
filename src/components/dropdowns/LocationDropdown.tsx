@@ -34,7 +34,7 @@ export default function LocationDropdown({location, setLocation}: Props) {
         if (value) setLocation(value)
       }}
     >
-      <SelectTrigger className="w-45">
+      <SelectTrigger className="w-full xs:w-45">
         <SelectValue placeholder="Location" />
       </SelectTrigger>
       <SelectContent>

@@ -4,12 +4,10 @@ import { getWeather } from '../../api'
 import WeatherIcon from '../WeatherIcon'
 import type { Coords } from '../../types'
 
-// eslint-disable-next-line
 type Props = {
   coords: Coords
 }
 
-// eslint-disable-next-line
 export default function HourlyForecast({coords}: Props) {
   const { data } = useSuspenseQuery({
     queryKey:["weather", coords],
@@ -17,7 +15,10 @@ export default function HourlyForecast({coords}: Props) {
   })
  
   return (
-    <Card title="Daily Forecast" childrenClassName="flex flex-col gap-4">
+    <Card 
+      title="Daily Forecast" 
+      childrenClassName="flex flex-col gap-4 2xl:justify-between"
+    >
       {data?.daily.map((day) => (
         <div key={day.dt} className="flex justify-between">
           <p className="w-9">

@@ -7,22 +7,19 @@ import { MaptilerLayer } from '@maptiler/leaflet-maptilersdk'
 const API_KEY = import.meta.env.VITE_API_KEY
 const MAPTILER_KEY = import.meta.env.VITE_MAPTILER_KEY
 
-// eslint-disable-next-line
 type Props = {
   coords: Coords
   onMapClick: (lat: number, lon: number) => void
   mapType: string
 }
 
-// eslint-disable-next-line
 export default function Map({ coords, onMapClick, mapType }: Props) {
   const {lat, lon} = coords
   return (
     <MapContainer 
-      className="isolate h-125 w-full"
       center={[lat, lon]} 
       zoom={5} 
-      scrollWheelZoom={false} 
+      style={{ width: "100%", height: "100%" }}
     >
       <MapClick onMapClick={onMapClick} coords={coords}/>
       <MapTileLayer />

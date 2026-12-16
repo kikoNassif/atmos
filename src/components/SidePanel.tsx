@@ -19,9 +19,9 @@ type Props = {
 export default function SidePanel(props: Props) {
   const {isSidePanelOpen, setIsSidePanelOpen} = props
   return (
-    <div className={clsx("fixed top-0 right-0 h-screen w-90 shadow-md bg-sidebar py-8 px-4 overflow-y-scroll transition-transform durtation-300", isSidePanelOpen ? 'translate-x-0' : 'translate-x-full')}>
+    <div className={clsx("fixed top-0 right-0 h-screen w-(--sidebar-width) shadow-md bg-sidebar py-8 px-4 overflow-y-scroll transition-transform duration-300 panel:translate-x-0! z-2000", isSidePanelOpen ? 'translate-x-0' : 'translate-x-full')}>
       <button onClick={() => setIsSidePanelOpen(false)}>
-        <ChevronLeft className="size-8 invert -ml-2" />
+        <ChevronLeft className="size-8 invert -ml-2 panel:hidden" />
       </button>
       <Suspense fallback={<SidePanelSkeleton />}>
         <AirPollution {...props} />
@@ -112,6 +112,7 @@ function AirPollution({coords}: Props) {
             <div className="flex justify-between">
               {Object.keys(pollutant).map(quality => (
                 <span 
+                  key={quality}
                   className={clsx(
                     "px-2 py-1 rounded-md text-xs font-medium", 
                     quality === currentLevel 

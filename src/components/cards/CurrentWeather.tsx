@@ -16,7 +16,8 @@ export default function CurrentWeather({coords}: Props) {
   return (
     <Card 
       title="Current Weather" 
-      childrenClassName="flex flex-col items-center gap-6"
+      className="md:pb-11.5"
+      childrenClassName="flex flex-col items-center gap-6 2xl:justify-between"
     >
       <div className="flex flex-col gap-2 items-center">
         <h2 className="text-6xl font-semibold text-center">
@@ -49,7 +50,7 @@ export default function CurrentWeather({coords}: Props) {
           </div>
           <div className="flex flex-col items-center gap-2">
             <p className="text-gray-500">Wind</p>
-            <p>{data.current.wind_speed * 3.6} km/h</p>
+            <p>{Math.round(data.current.wind_speed * 3.6)} km/h</p>
           </div>
       </div>
     </Card>)
