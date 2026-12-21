@@ -6,9 +6,10 @@ type Props = {}
 
 // eslint-disable-next-line
 export default function CurrentSkeleton({}: Props) {
-  return (
+  return ( 
     <Card 
-      title="Current Weather" 
+      title="Current Weather"
+      className="md:pb-11"
       childrenClassName="flex flex-col items-center gap-6 2xl:justify-between"
     >
       <div className="flex flex-col gap-2 items-center">
